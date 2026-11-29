@@ -7,13 +7,13 @@ WHAT'S INSIDE
 - style.css           All styling
 - script.js           All interactions
 - .htaccess           Server config (security, compression, caching)
-- assets/img/         34 images
-- assets/             Brochure PDF, video
+- assets/img/         Images + favicon set
+- assets/             Brochure PDF, encapsulation video
 - README.txt          This file
 
 TECH STACK
 - Pure HTML / CSS / JavaScript — no build step, no framework
-- Font Awesome 6 (CDN with SRI hash — tamper-proof)
+- Font Awesome 6 (CDN, SRI-pinned)
 - Google Fonts (CDN)
 - Fully static — no backend, no database
 
@@ -29,9 +29,8 @@ UPLOAD STEPS (cPanel / shared hosting)
 2. Open File Manager, navigate to public_html/ (or www/ root)
 3. Upload this ZIP, right-click, Extract
 4. Make sure index.html sits at the root — not inside a subfolder
-5. IMPORTANT: the .htaccess file (starts with a dot) may be hidden by
-   default. Enable "Show Hidden Files" in File Manager settings before
-   extracting, so .htaccess is visible and applied.
+5. IMPORTANT: enable "Show Hidden Files" in File Manager settings before
+   extracting, so .htaccess is visible and applied
 6. Visit yourdomain.com — site is live
 
 AFTER SSL IS ACTIVE
@@ -41,30 +40,30 @@ all http:// visitors to https:// automatically.
 
 SECURITY IN PLACE
 - Content-Security-Policy meta tag blocks unauthorized scripts
-- Subresource Integrity (SRI) on Font Awesome — tamper detection
-- rel="noopener noreferrer" on all external links (anti tab-napping)
+- Subresource Integrity (SRI) on Font Awesome CDN
+- rel="noopener noreferrer" on all external links
 - .htaccess sets X-Content-Type-Options, X-Frame-Options, HSTS,
   Permissions-Policy, Referrer-Policy at the server level
 - Form honeypot blocks most spam bots
-- README.txt and dotfiles blocked from public access via .htaccess
 
 WORKING FEATURES
-- Enquiry + Contact forms → emails to Capsoftmd1611@gmail.com
+- Enquiry + Contact forms → emails to quadbiotech@gmail.com
 - Phone / WhatsApp / Email quick-dial buttons
-- Brochure PDF download
+- Brochure PDF download (65-page QUAD_BIOTECH_APPROVAL.pdf)
 - Searchable + paginated ingredients table
 - Auto-scrolling product marquee (pauses on hover)
-- Scroll animations, 3D tilt cards, spring cursor
+- Scroll animations, 3D tilt cards
 
 CONTACT FORM — ONE-TIME ACTIVATION
 Forms go to FormSubmit (free, no signup). First submission after
-go-live triggers a confirmation email to Capsoftmd1611@gmail.com.
+go-live triggers a confirmation email to quadbiotech@gmail.com.
 Click the link once in that email — from then on, every submission
 lands directly in the inbox.
 
 CONTACT INFO SHOWN ON SITE
-- Phones: +91-8091920250, +91-9991119367, +91-9896265464
-- Email:  Capsoftmd1611@gmail.com
+- Phone:   +91-9896265464
+- Email:   quadbiotech@gmail.com
+- WhatsApp: wa.me/919896265464
 - Address: Shop no. 16, Ward no. 7, near Tulsidass Petrol Pump,
            Gharaunda, Haryana, India
 - Update in both index.html and softgel.html if they change
@@ -74,4 +73,4 @@ BROWSER SUPPORT
 - Mobile responsive down to 320px width
 
 TOTAL SIZE
-~20 MB (brochure PDF is 14 MB of that)
+~5 MB

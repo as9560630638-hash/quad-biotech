@@ -57,7 +57,7 @@
       const a = .3 + .26 * Math.sin(ts / 1400 + p.ph);
       ctx.beginPath();
       ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(204,239,229,${a})`;
+      ctx.fillStyle = `rgba(42,122,104,${a * 0.55})`;
       ctx.fill();
     });
 
@@ -70,7 +70,7 @@
           ctx.beginPath();
           ctx.moveTo(pts[i].x, pts[i].y);
           ctx.lineTo(pts[j].x, pts[j].y);
-          ctx.strokeStyle = `rgba(42,122,104,${(1 - d / LINK) * .28})`;
+          ctx.strokeStyle = `rgba(42,122,104,${(1 - d / LINK) * .18})`;
           ctx.lineWidth = .8;
           ctx.stroke();
         }
@@ -379,7 +379,7 @@ async function submitForm(form, successMsg) {
     form.reset();
     alert(successMsg);
   } catch (err) {
-    alert('Could not send right now. Please call us directly: +91-8091920250');
+    alert('Could not send right now. Please call us directly: +91-9896265464');
     console.error(err);
   } finally {
     if (btn) { btn.textContent = originalText; btn.disabled = false; }
@@ -399,51 +399,6 @@ function handleFooterForm(e) {
   return false;
 }
 
-/* ── Draggable badge ─────────────────────────────────────── */
-(function initDragBadge() {
-  const badge = document.getElementById('dragBadge');
-  if (!badge) return;
-  let dragging = false, ox = 0, oy = 0;
-
-  badge.addEventListener('mousedown', e => {
-    dragging = true;
-    const r = badge.getBoundingClientRect();
-    ox = e.clientX - r.left; oy = e.clientY - r.top;
-    badge.style.position = 'fixed';
-    badge.style.zIndex   = '9999';
-    badge.style.cursor   = 'grabbing';
-    badge.style.right    = 'auto';
-    badge.style.bottom   = 'auto';
-    badge.style.left     = r.left + 'px';
-    badge.style.top      = r.top  + 'px';
-    e.preventDefault();
-  });
-
-  document.addEventListener('mousemove', e => {
-    if (!dragging) return;
-    badge.style.left = (e.clientX - ox) + 'px';
-    badge.style.top  = (e.clientY - oy) + 'px';
-  });
-  document.addEventListener('mouseup', () => { if (dragging) { dragging = false; badge.style.cursor = 'grab'; } });
-
-  badge.addEventListener('touchstart', e => {
-    const t = e.touches[0];
-    dragging = true;
-    const r = badge.getBoundingClientRect();
-    ox = t.clientX - r.left; oy = t.clientY - r.top;
-    badge.style.position = 'fixed'; badge.style.zIndex = '9999';
-    badge.style.right = 'auto'; badge.style.bottom = 'auto';
-    badge.style.left = r.left + 'px'; badge.style.top = r.top + 'px';
-  }, { passive: true });
-
-  document.addEventListener('touchmove', e => {
-    if (!dragging) return;
-    const t = e.touches[0];
-    badge.style.left = (t.clientX - ox) + 'px';
-    badge.style.top  = (t.clientY - oy) + 'px';
-  }, { passive: true });
-  document.addEventListener('touchend', () => { dragging = false; });
-})();
 
 /* ── Product marquee — infinite loop, pause on hover, 3D tilt ── */
 (function initMarquee() {

@@ -9,6 +9,10 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data:; media-src 'self'; connect-src 'self' https://formsubmit.co; form-action 'self' https://formsubmit.co; frame-ancestors 'none'; base-uri 'self'; object-src 'none';">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha384-/o6I2CkkWC//PSjvWC/eYN7l3xM3tJm8ZzVkCOfp//W05QcE3mlGskpoHB6XqI+B" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="icon" type="image/x-icon" href="assets/img/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="assets/img/favicon.png">
 </head>
 <body>
 
@@ -22,11 +26,9 @@
 
 <!-- ── FLOATING SIDEBAR — circular buttons ────────────────── -->
 <aside class="f-bar">
-  <a href="tel:+918091920250" class="f-btn f-ph1" data-tip="+91-8091920250"><i class="fas fa-phone"></i></a>
-  <a href="tel:+919991119367" class="f-btn f-ph2" data-tip="+91-9991119367"><i class="fas fa-mobile-screen"></i></a>
-  <a href="tel:+919896265464" class="f-btn f-ph3" data-tip="+91-9896265464"><i class="fas fa-phone-volume"></i></a>
-  <a href="https://wa.me/918091920250" target="_blank" rel="noopener noreferrer" class="f-btn f-wa" data-tip="WhatsApp Us"><i class="fab fa-whatsapp"></i></a>
-  <a href="assets/CAPSOFT-BROSCHURE-1.pdf" download class="f-btn f-dl" data-tip="Download Brochure"><i class="fas fa-file-pdf"></i></a>
+  <a href="tel:+919896265464" class="f-btn f-ph3" data-tip="+91-9896265464"><i class="fas fa-phone"></i></a>
+  <a href="https://wa.me/919896265464" target="_blank" rel="noopener noreferrer" class="f-btn f-wa" data-tip="WhatsApp Us"><i class="fab fa-whatsapp"></i></a>
+  <a href="assets/QUAD_BIOTECH_APPROVAL.pdf" download class="f-btn f-dl" data-tip="Download Brochure"><i class="fas fa-file-pdf"></i></a>
 </aside>
 
 <button class="f-enq" onclick="openModal()">
@@ -39,10 +41,9 @@
     <div><i class="fas fa-location-dot" style="color:var(--mint-mid);margin-right:5px"></i>Gharaunda, Haryana | ISO 9001:2015, WHO-GMP &amp; US-FDA Approved Facility</div>
     <div>
       <i class="fas fa-phone" style="color:var(--mint-mid);margin-right:4px"></i>
-      <a href="tel:+918091920250">+91-8091920250</a> &nbsp;|&nbsp;
       <a href="tel:+919896265464">+91-9896265464</a>&emsp;
       <i class="fas fa-envelope" style="color:var(--mint-mid);margin-right:4px"></i>
-      <a href="mailto:Capsoftmd1611@gmail.com">Capsoftmd1611@gmail.com</a>
+      <a href="mailto:quadbiotech@gmail.com">quadbiotech@gmail.com</a>
     </div>
   </div>
 </div>
@@ -52,16 +53,12 @@
   <div class="nav__in">
     <a href="index.html" class="nav-brand">
       <img src="assets/img/quad-biotech-logo.png" alt="Quad Biotech">
-      <div>
-        <div class="brand-name">Quad</div>
-        <div class="brand-sub">Biotech</div>
-      </div>
     </a>
 
     <nav class="nav-menu" id="navMenu">
       <div class="ni"><a href="index.html" class="nl act">Home</a></div>
       <div class="ni">
-        <a href="#about" class="nl">Company <span class="caret">▾</span></a>
+        <a href="#about" class="nl">About <span class="caret">▾</span></a>
         <div class="dd">
           <a href="#about">About Us</a>
           <a href="#values">Why Choose Us</a>
@@ -81,7 +78,7 @@
       <div class="ni">
         <a href="#" class="nl">Product &amp; Services <span class="caret">▾</span></a>
         <div class="dd">
-          <a href="assets/CAPSOFT-BROSCHURE-1.pdf" target="_blank" rel="noopener noreferrer">Drug Approval</a>
+          <a href="assets/QUAD_BIOTECH_APPROVAL.pdf" target="_blank" rel="noopener noreferrer">Drug Approval</a>
           <a href="#bioactive">Branded Bioactive</a>
           <a href="#facilities">Export</a>
         </div>
@@ -149,11 +146,6 @@
       <div class="stat-chip sc-2">
         <i class="fas fa-microscope stat-chip__icon"></i> In-House Lab
       </div>
-      <!-- Draggable badge -->
-      <div class="drag-badge" id="dragBadge">
-        <div class="drag-badge__title"><i class="fas fa-shield-check" style="margin-right:6px"></i>GMP Certified</div>
-        <div class="drag-badge__label">Drag</div>
-      </div>
     </div>
   </div>
 
@@ -169,10 +161,10 @@
     <div class="blob blob--m"></div>
   </div>
   <div class="wrap" style="position:relative;z-index:1">
-    <span class="tag tag--mint rv">About Company</span>
-    <h2 class="h2 rv d1" style="color:var(--text-on-light);max-width:700px">Welcome to Quad Biotech Pvt. Ltd</h2>
+    <span class="tag tag--mint rv">About Us</span>
+    <h2 class="h2 rv d1" style="color:var(--text-on-light);max-width:700px">Welcome to Quad Biotech</h2>
     <p class="about-lead rv d2">
-      Quad Biotech Pvt. Ltd is recognized as one of the leading <strong>Softgel manufacturers in India</strong>, trusted for delivering high-quality and reliable softgel solutions for pharmaceutical, nutraceutical, and wellness brands. As a top <strong>Softgel manufacturer in India</strong>, we focus on innovation, precision, and consistent quality to help you improve your medical and nutraceutical product offerings. With a state of the art facility and strict quality control systems, we stand out as a trusted <strong>Softgel manufacturing company in India</strong>, ensuring every capsule is formulated with accuracy, stability, and high bioavailability.
+      Quad Biotech is recognized as one of the leading <strong>Softgel manufacturers in India</strong>, trusted for delivering high-quality and reliable softgel solutions for pharmaceutical, nutraceutical, and wellness brands. As a top <strong>Softgel manufacturer in India</strong>, we focus on innovation, precision, and consistent quality to help you improve your medical and nutraceutical product offerings. With a state of the art facility and strict quality control systems, we stand out as a trusted <strong>Softgel manufacturing company in India</strong>, ensuring every capsule is formulated with accuracy, stability, and high bioavailability.
     </p>
   </div>
 </section>
@@ -187,55 +179,11 @@
   </div>
   <div class="wrap" style="position:relative;z-index:1">
     <span class="tag tag--glass rv">Our Values</span>
-    <h2 class="h2 h--white rv d1" style="color:#fff;max-width:600px">Core principles<br><span class="serif-em grad-text">shaping our excellence</span></h2>
+    <h2 class="h2 h--white rv d1" style="color:var(--text-on-light);max-width:600px">Core principles<br><span class="serif-em grad-text">shaping our excellence</span></h2>
     <div class="vals-grid" style="margin-top:48px">
 
-      <!-- Card 1 — Mint: Larger Production Capacity -->
+      <!-- Card 1 — Mint: Reliable Operations -->
       <div class="sl-wrap rv d1">
-        <div class="sl-card">
-          <div class="sl-circles">
-            <span class="sl-c sl-c1"></span>
-            <span class="sl-c sl-c2"></span>
-            <span class="sl-c sl-c3"></span>
-            <span class="sl-c sl-c4"></span>
-            <span class="sl-c sl-c5"><img src="assets/img/8.png" alt="Production"></span>
-          </div>
-          <div class="sl-glass"></div>
-          <div class="sl-content">
-            <span class="sl-title">Larger Production Capacity</span>
-            <span class="sl-desc">1 billion+ capsules annually with precision encapsulation lines.</span>
-          </div>
-          <div class="sl-bottom">
-            <span class="sl-num">01</span>
-            <button class="sl-cta" onclick="openModal()">Enquire →</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Card 2 — Peach: In-House Micro Lab -->
-      <div class="sl-wrap rv d2">
-        <div class="sl-card sl-card--peach">
-          <div class="sl-circles">
-            <span class="sl-c sl-c1"></span>
-            <span class="sl-c sl-c2"></span>
-            <span class="sl-c sl-c3"></span>
-            <span class="sl-c sl-c4"></span>
-            <span class="sl-c sl-c5"><img src="assets/img/9.png" alt="Lab"></span>
-          </div>
-          <div class="sl-glass"></div>
-          <div class="sl-content">
-            <span class="sl-title">In-House Micro Lab</span>
-            <span class="sl-desc">Largest insulated lab delivering faster, accurate test results.</span>
-          </div>
-          <div class="sl-bottom">
-            <span class="sl-num">02</span>
-            <button class="sl-cta" onclick="openModal()">Enquire →</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Card 3 — Mint: Reliable Operations -->
-      <div class="sl-wrap rv d3">
         <div class="sl-card">
           <div class="sl-circles">
             <span class="sl-c sl-c1"></span>
@@ -250,14 +198,14 @@
             <span class="sl-desc">Process equipment fulfilling function under specified conditions.</span>
           </div>
           <div class="sl-bottom">
-            <span class="sl-num">03</span>
+            <span class="sl-num">01</span>
             <button class="sl-cta" onclick="openModal()">Enquire →</button>
           </div>
         </div>
       </div>
 
-      <!-- Card 4 — Peach: Advanced Machineries -->
-      <div class="sl-wrap rv d4">
+      <!-- Card 2 — Peach: Advanced Machineries -->
+      <div class="sl-wrap rv d2">
         <div class="sl-card sl-card--peach">
           <div class="sl-circles">
             <span class="sl-c sl-c1"></span>
@@ -272,7 +220,7 @@
             <span class="sl-desc">IoT-based state-of-the-art systems for error-free production.</span>
           </div>
           <div class="sl-bottom">
-            <span class="sl-num">04</span>
+            <span class="sl-num">02</span>
             <button class="sl-cta" onclick="openModal()">Enquire →</button>
           </div>
         </div>
@@ -304,8 +252,8 @@
 
       <div class="rv d2">
         <span class="tag tag--glass" style="margin-top:0">About Softgel</span>
-        <h2 class="h2" style="color:#fff;margin-bottom:12px">Advantages of Soft Gelatin Capsules<br><span class="serif-em" style="color:var(--mint-light)">You Must Know</span></h2>
-        <p style="font-size:.92rem;color:rgba(255,255,255,.55);line-height:1.78;margin-bottom:0">
+        <h2 class="h2" style="color:var(--text-on-light);margin-bottom:12px">Advantages of Soft Gelatin Capsules<br><span class="serif-em" style="color:var(--mint-dark)">You Must Know</span></h2>
+        <p style="font-size:.92rem;color:rgba(14,30,26,.55);line-height:1.78;margin-bottom:0">
           Soft gelatin capsules enclose liquid or semisolid medication in hermetically sealed gelatin shells — giving them unique pharmaceutical advantages.
         </p>
         <div class="adv-grid">
@@ -333,7 +281,7 @@
   </div>
   <div class="wrap" style="position:relative;z-index:1">
     <span class="tag tag--glass rv">Softgel Expertise</span>
-    <h2 class="h2 rv d1" style="color:#fff">Patented &amp; Branded Bioactive<br><span class="serif-em grad-text">Ingredients that make us different</span></h2>
+    <h2 class="h2 rv d1" style="color:var(--text-on-light)">Patented &amp; Branded Bioactive<br><span class="serif-em grad-text">Ingredients that make us different</span></h2>
     <div class="bio-grid" style="margin-top:48px">
 
       <!-- Ubiquinol -->
@@ -349,7 +297,7 @@
           <div class="c3d__sub">Reduced CoEnzyme Q10</div>
           <div class="c3d__acts">
             <button class="act-btn" onclick="openModal('Ubiquinol')" aria-label="Details"><i class="fas fa-search"></i></button>
-            <button class="act-btn" onclick="window.open('assets/CAPSOFT-BROSCHURE-1.pdf')" aria-label="Brochure"><i class="fas fa-file-pdf"></i></button>
+            <button class="act-btn" onclick="window.open('assets/QUAD_BIOTECH_APPROVAL.pdf')" aria-label="Brochure"><i class="fas fa-file-pdf"></i></button>
             <button class="act-btn" onclick="openModal('Ubiquinol')" aria-label="Enquire"><i class="fas fa-envelope"></i></button>
           </div>
         </div>
@@ -368,7 +316,7 @@
           <div class="c3d__sub">Vitamin E</div>
           <div class="c3d__acts">
             <button class="act-btn" onclick="openModal('Tocotrienol')" aria-label="Details"><i class="fas fa-search"></i></button>
-            <button class="act-btn" onclick="window.open('assets/CAPSOFT-BROSCHURE-1.pdf')" aria-label="Brochure"><i class="fas fa-file-pdf"></i></button>
+            <button class="act-btn" onclick="window.open('assets/QUAD_BIOTECH_APPROVAL.pdf')" aria-label="Brochure"><i class="fas fa-file-pdf"></i></button>
             <button class="act-btn" onclick="openModal('Tocotrienol')" aria-label="Enquire"><i class="fas fa-envelope"></i></button>
           </div>
         </div>
@@ -387,7 +335,7 @@
           <div class="c3d__sub">Krill Oil</div>
           <div class="c3d__acts">
             <button class="act-btn" onclick="openModal('Superba Krill Oil')" aria-label="Details"><i class="fas fa-search"></i></button>
-            <button class="act-btn" onclick="window.open('assets/CAPSOFT-BROSCHURE-1.pdf')" aria-label="Brochure"><i class="fas fa-file-pdf"></i></button>
+            <button class="act-btn" onclick="window.open('assets/QUAD_BIOTECH_APPROVAL.pdf')" aria-label="Brochure"><i class="fas fa-file-pdf"></i></button>
             <button class="act-btn" onclick="openModal('Superba Krill Oil')" aria-label="Enquire"><i class="fas fa-envelope"></i></button>
           </div>
         </div>
@@ -406,7 +354,7 @@
           <div class="c3d__sub">L-Glutathione</div>
           <div class="c3d__acts">
             <button class="act-btn" onclick="openModal('SETRIA')" aria-label="Details"><i class="fas fa-search"></i></button>
-            <button class="act-btn" onclick="window.open('assets/CAPSOFT-BROSCHURE-1.pdf')" aria-label="Brochure"><i class="fas fa-file-pdf"></i></button>
+            <button class="act-btn" onclick="window.open('assets/QUAD_BIOTECH_APPROVAL.pdf')" aria-label="Brochure"><i class="fas fa-file-pdf"></i></button>
             <button class="act-btn" onclick="openModal('SETRIA')" aria-label="Enquire"><i class="fas fa-envelope"></i></button>
           </div>
         </div>
@@ -425,7 +373,7 @@
           <div class="c3d__sub">Anagain</div>
           <div class="c3d__acts">
             <button class="act-btn" onclick="openModal('Mibelle Anagain')" aria-label="Details"><i class="fas fa-search"></i></button>
-            <button class="act-btn" onclick="window.open('assets/CAPSOFT-BROSCHURE-1.pdf')" aria-label="Brochure"><i class="fas fa-file-pdf"></i></button>
+            <button class="act-btn" onclick="window.open('assets/QUAD_BIOTECH_APPROVAL.pdf')" aria-label="Brochure"><i class="fas fa-file-pdf"></i></button>
             <button class="act-btn" onclick="openModal('Mibelle Anagain')" aria-label="Enquire"><i class="fas fa-envelope"></i></button>
           </div>
         </div>
@@ -444,7 +392,7 @@
           <div class="c3d__sub">Iron</div>
           <div class="c3d__acts">
             <button class="act-btn" onclick="openModal('Liposomal Iron')" aria-label="Details"><i class="fas fa-search"></i></button>
-            <button class="act-btn" onclick="window.open('assets/CAPSOFT-BROSCHURE-1.pdf')" aria-label="Brochure"><i class="fas fa-file-pdf"></i></button>
+            <button class="act-btn" onclick="window.open('assets/QUAD_BIOTECH_APPROVAL.pdf')" aria-label="Brochure"><i class="fas fa-file-pdf"></i></button>
             <button class="act-btn" onclick="openModal('Liposomal Iron')" aria-label="Enquire"><i class="fas fa-envelope"></i></button>
           </div>
         </div>
@@ -467,7 +415,7 @@
   </div>
   <div class="wrap" style="position:relative;z-index:1">
     <span class="tag tag--glass rv">Our Facilities</span>
-    <h2 class="h2 rv d1" style="color:#fff">Facility designed for<br><span class="serif-em grad-text">Premium Quality Manufacturing</span></h2>
+    <h2 class="h2 rv d1" style="color:var(--text-on-light)">Facility designed for<br><span class="serif-em grad-text">Premium Quality Manufacturing</span></h2>
     <p class="lead lead--white rv d2" style="margin-bottom:52px">Our GMP-compliant, state-of-the-art facility engineered for precision and efficiency in Softgel production.</p>
 
     <div class="stats-row">
@@ -499,7 +447,7 @@
   </div>
   <div class="wrap" style="position:relative;z-index:1">
     <span class="tag tag--glass rv">Therapeutic Areas</span>
-    <h2 class="h2 rv d1" style="color:#fff">Comprehensive Softgel<br><span class="serif-em grad-text">Formulations</span></h2>
+    <h2 class="h2 rv d1" style="color:var(--text-on-light)">Comprehensive Softgel<br><span class="serif-em grad-text">Formulations</span></h2>
     <p class="lead lead--white rv d2" style="margin-bottom:0">Tailored solutions across critical human health domains.</p>
     <div class="pills-wrap">
       <button class="t-pill rv d1" onclick="openModal('Bone Health')">Bone Health</button>
@@ -526,10 +474,9 @@
   </div>
   <div class="wrap" style="position:relative;z-index:1">
     <span class="tag tag--glass rv">Compliance &amp; Standards</span>
-    <h2 class="h2 rv d1" style="color:#fff">Our Quality<br><span class="serif-em grad-text">Commitment</span></h2>
+    <h2 class="h2 rv d1" style="color:var(--text-on-light)">Our Quality<br><span class="serif-em grad-text">Commitment</span></h2>
     <div class="qual-grid" style="margin-top:48px">
-      <div class="qcard rv d1"><span class="qi"><i class="fas fa-certificate"></i></span><div class="qt">ISO 9001:2008 Certified</div><p class="qd">Committed to high quality products. We have earned trust and respect in the pharmaceutical market.</p></div>
-      <div class="qcard rv d2"><span class="qi"><i class="fas fa-microscope"></i></span><div class="qt">Our Quality Approach</div><p class="qd">We formulate all our medicines as per set quality norms, following stringent manufacturing protocols.</p></div>
+      <div class="qcard rv d1"><span class="qi"><i class="fas fa-microscope"></i></span><div class="qt">Our Quality Approach</div><p class="qd">We formulate all our medicines as per set quality norms, following stringent manufacturing protocols.</p></div>
       <div class="qcard rv d3"><span class="qi"><i class="fas fa-users"></i></span><div class="qt">Dedicated Workforce</div><p class="qd">Diverse team creating a comprehensive, high-performance culture affecting our business outcomes.</p></div>
       <div class="qcard rv d1"><span class="qi"><i class="fas fa-handshake"></i></span><div class="qt">Ethics and Compliance</div><p class="qd">Policies designed to ensure legal, ethical, and responsible business conduct across our partnerships.</p></div>
       <div class="qcard rv d2"><span class="qi"><i class="fas fa-trophy"></i></span><div class="qt">Awards &amp; Achievements</div><p class="qd">Numerous distinguished awards for formulating medicines per industrial norms over the years.</p></div>
@@ -545,7 +492,7 @@
   <div class="blobs"><div class="blob blob--ms"></div></div>
   <div class="wrap" style="position:relative;z-index:1">
     <span class="tag tag--glass rv">Our Product Range</span>
-    <h2 class="h2 rv d1" style="color:#fff">Softgel for<br><span class="serif-em grad-text">Various Segments</span></h2>
+    <h2 class="h2 rv d1" style="color:var(--text-on-light)">Softgel for<br><span class="serif-em grad-text">Various Segments</span></h2>
     <div class="marquee-wrap rv d2" style="margin-top:28px">
       <div class="marquee-track" id="prodTrack">
         <div class="pcard"><img src="assets/img/14.jpg" alt="Eye Care"><div class="pcard__l">Eye Care, Vision Health</div></div>
@@ -568,27 +515,13 @@
     <div class="blob blob--m" style="opacity:.12"></div>
   </div>
   <div class="wrap" style="position:relative;z-index:1">
-    <div class="dir-grid">
-      <div class="rv">
-        <div class="spc">
-          <div class="spc__av"><img src="assets/img/sachin.jpeg" alt="Director"></div>
-          <div class="spc__name">Sachin Kumar</div>
-          <div class="spc__role">Director, Quad Biotech</div>
-          <div class="spc__tags">
-            <span class="ptag">Pharma Innovator</span>
-            <span class="ptag">WHO-GMP Auditor</span>
-            <span class="ptag">Quality Lead</span>
-          </div>
-        </div>
-      </div>
-      <div class="dir-txt rv d2">
-        <span class="tag tag--glass" style="margin-bottom:16px">Leadership Vision</span>
-        <h2 class="h2" style="color:#fff;margin-bottom:20px">Director's<br><span class="serif-em grad-text">Message</span></h2>
-        <p class="mp">As we navigate through the dynamic landscape of the pharmaceutical industry, I wanted to take a moment to express my gratitude for your unwavering dedication and hard work. Together, we have achieved remarkable milestones and overcome numerous challenges.</p>
-        <p class="mp">Our company has always been at the forefront of innovation, driven by a relentless pursuit of excellence. We have consistently strived to develop groundbreaking pharmaceutical products that improve the lives of millions around the world.</p>
-        <p class="mp">As we move forward, we must remain mindful of the ever-evolving nature of our field. The healthcare landscape is rapidly changing, influenced by scientific advancements, emerging technologies, and evolving customer expectations.</p>
-        <div class="signoff">Warm regards,<strong>Director, Quad Biotech</strong></div>
-      </div>
+    <div class="dir-txt rv" style="max-width:860px;margin:0 auto">
+      <span class="tag tag--glass" style="margin-bottom:16px">Leadership Vision</span>
+      <h2 class="h2" style="color:var(--text-on-light);margin-bottom:20px">A Word from<br><span class="serif-em grad-text">Our Leadership</span></h2>
+      <p class="mp">As we navigate through the dynamic landscape of the pharmaceutical industry, we wanted to take a moment to express our gratitude for your unwavering dedication and hard work. Together, we have achieved remarkable milestones and overcome numerous challenges.</p>
+      <p class="mp">Our company has always been at the forefront of innovation, driven by a relentless pursuit of excellence. We have consistently strived to develop groundbreaking pharmaceutical products that improve the lives of millions around the world.</p>
+      <p class="mp">As we move forward, we must remain mindful of the ever-evolving nature of our field. The healthcare landscape is rapidly changing, influenced by scientific advancements, emerging technologies, and evolving customer expectations.</p>
+      <div class="signoff">With commitment to quality,<strong>The Quad Biotech Team</strong></div>
     </div>
   </div>
 </section>
@@ -600,11 +533,11 @@
   <div class="blobs"><div class="blob blob--m" style="opacity:.16"></div></div>
   <div class="wrap" style="position:relative;z-index:1">
     <span class="tag tag--glass rv">Customer Reviews</span>
-    <h2 class="h2 rv d1" style="color:#fff;margin-bottom:40px">What Our Clients<br><span class="serif-em grad-text">Say About Us</span></h2>
+    <h2 class="h2 rv d1" style="color:var(--text-on-light);margin-bottom:40px">What Our Clients<br><span class="serif-em grad-text">Say About Us</span></h2>
     <div class="rev-grid">
       <div class="rev-sum rv">
         <div class="rev-g"><i class="fas fa-building"></i></div>
-        <div class="rev-biz">Quad Biotech Pvt. Ltd.</div>
+        <div class="rev-biz">Quad Biotech.</div>
         <div class="rev-stars">★★★★½</div>
         <div class="rev-ct">11 Google reviews</div>
         <button class="rev-write" onclick="openModal('Write a Review')">Write a review</button>
@@ -633,8 +566,8 @@
 <section class="sec seo-sec" id="welcome-seo">
   <div class="wrap">
     <div class="rv">
-      <h2 class="seo-h">Welcome to Quad Biotech Pvt. Ltd. – Leading Softgel Capsule Manufacturer in India</h2>
-      <p class="seo-p">When it comes to reliable pharmaceutical manufacturing, <strong>Quad Biotech Pvt. Ltd</strong> stands tall as a <strong>leading soft gel manufacturer in Gharaunda</strong>. With a commitment to innovation, high-quality formulations, and state-of-the-art infrastructure, Quad Biotech has become a trusted partner for pharmaceutical companies across the nation and beyond.</p>
+      <h2 class="seo-h">Welcome to Quad Biotech. – Leading Softgel Capsule Manufacturer in India</h2>
+      <p class="seo-p">When it comes to reliable pharmaceutical manufacturing, <strong>Quad Biotech</strong> stands tall as a <strong>leading soft gel manufacturer in Gharaunda</strong>. With a commitment to innovation, high-quality formulations, and state-of-the-art infrastructure, Quad Biotech has become a trusted partner for pharmaceutical companies across the nation and beyond.</p>
       <h3 class="seo-h2">Soft Gel Manufacturing Expertise</h3>
       <div class="seo-list">
         <div class="seo-li"><strong>Nutraceutical Softgels</strong> – Omega-3, Multivitamins, Antioxidants, etc.</div>
@@ -649,25 +582,6 @@
 <!-- ============================================================
      §14 CERTIFICATIONS
      ============================================================ -->
-<section class="sec cert-sec" id="certifications">
-  <div class="blobs"><div class="blob blob--m" style="opacity:.14"></div></div>
-  <div class="wrap" style="position:relative;z-index:1">
-    <span class="tag tag--glass rv">Our Certifications</span>
-    <h2 class="h2 rv d1" style="color:#fff;margin-bottom:40px">Globally Recognized<br><span class="serif-em grad-text">Quality Standards</span></h2>
-    <div class="certs-row">
-      <div class="cbadge rv d1"><img src="assets/img/i1.png" alt="ISO"></div>
-      <div class="cbadge rv d2"><img src="assets/img/i2.png" alt="WHO-GMP"></div>
-      <div class="cbadge rv d3"><img src="assets/img/i3.png" alt="GLP"></div>
-      <div class="cbadge rv d1"><img src="assets/img/i4.png" alt="FDA"></div>
-      <div class="cbadge rv d2"><img src="assets/img/i5.png" alt="HACCP"></div>
-      <div class="cbadge rv d3"><img src="assets/img/i6.png" alt="MSME"></div>
-      <div class="cbadge rv d1"><img src="assets/img/i7.png" alt="FSSAI"></div>
-      <div class="cbadge rv d2"><img src="assets/img/i8.png" alt="GMP"></div>
-      <div class="cbadge rv d3"><img src="assets/img/i9.png" alt="CGMP"></div>
-      <div class="cbadge rv d1"><img src="assets/img/i10.png" alt="Make in India"></div>
-    </div>
-  </div>
-</section>
 
 <!-- ============================================================
      §15 FOOTER (bitter-eagle-34 Quick Reach in col 4)
@@ -678,11 +592,11 @@
     <div class="footer-g">
       <div class="fc fc-brand">
         <img src="assets/img/quad-biotech-logo.png" alt="Quad Biotech">
-        <p>Quad Biotech Pvt. Ltd is the best softgel capsule manufacturer in India. Known for exceptional work, we create high-end soft gel capsules combining innovation and quality.</p>
+        <p>Quad Biotech is the best softgel capsule manufacturer in India. Known for exceptional work, we create high-end soft gel capsules combining innovation and quality.</p>
       </div>
       <div class="fc">
         <h4>Contact Us</h4>
-        <form class="fc-form" onsubmit="return handleFooterForm(event)" action="https://formsubmit.co/Capsoftmd1611@gmail.com" method="POST">
+        <form class="fc-form" onsubmit="return handleFooterForm(event)" action="https://formsubmit.co/quadbiotech@gmail.com" method="POST">
           <input type="text" name="Name" placeholder="Name*" required>
           <input type="text" name="Company" placeholder="Company Name">
           <input type="email" name="Email" placeholder="Email*" required>
@@ -711,10 +625,8 @@
         <h4>Our Address</h4>
         <p><strong>Quad Biotech</strong>Shop no. 16, Ward no. 7, near Tulsidass Petrol Pump, Gharaunda, Haryana, India</p>
         <div class="fc-contacts">
-          <a href="mailto:Capsoftmd1611@gmail.com"><i class="fas fa-envelope" style="width:14px;color:var(--mint-mid)"></i> Capsoftmd1611@gmail.com</a>
-          <a href="tel:+918091920250"><i class="fas fa-phone" style="width:14px;color:var(--mint-mid)"></i> +91-8091920250</a>
-          <a href="tel:+919991119367"><i class="fas fa-mobile-screen" style="width:14px;color:var(--mint-mid)"></i> +91-9991119367</a>
-          <a href="tel:+919896265464"><i class="fas fa-phone-volume" style="width:14px;color:var(--mint-mid)"></i> +91-9896265464</a>
+          <a href="mailto:quadbiotech@gmail.com"><i class="fas fa-envelope" style="width:14px;color:var(--mint-mid)"></i> quadbiotech@gmail.com</a>
+          <a href="tel:+919896265464"><i class="fas fa-phone" style="width:14px;color:var(--mint-mid)"></i> +91-9896265464</a>
         </div>
         <div class="fc-soc" style="margin-bottom:0">
           <a href="#" class="sp">f</a>
@@ -725,16 +637,15 @@
         <div class="qrc">
           <div class="qrc__hd"><span class="pdot"></span>Quick Reach</div>
           <div class="qrc-g">
-            <a href="tel:+918091920250" class="sbox bc"><span class="si"><i class="fas fa-phone"></i></span><span class="sl">+91-8091920250</span></a>
-            <a href="tel:+919991119367" class="sbox bm"><span class="si"><i class="fas fa-mobile-screen"></i></span><span class="sl">+91-9991119367</span></a>
-            <a href="https://wa.me/918091920250" target="_blank" rel="noopener noreferrer" class="sbox bw"><span class="si"><i class="fab fa-whatsapp"></i></span><span class="sl">WhatsApp</span></a>
-            <a href="mailto:Capsoftmd1611@gmail.com" class="sbox be"><span class="si"><i class="fas fa-envelope"></i></span><span class="sl">Email Us</span></a>
+            <a href="tel:+919896265464" class="sbox bc"><span class="si"><i class="fas fa-phone"></i></span><span class="sl">+91-9896265464</span></a>
+            <a href="https://wa.me/919896265464" target="_blank" rel="noopener noreferrer" class="sbox bw"><span class="si"><i class="fab fa-whatsapp"></i></span><span class="sl">WhatsApp</span></a>
+            <a href="mailto:quadbiotech@gmail.com" class="sbox be"><span class="si"><i class="fas fa-envelope"></i></span><span class="sl">Email Us</span></a>
           </div>
         </div>
       </div>
     </div>
   </div>
-  <div class="footer-bar">© 2024 All Rights Reserved, Quad Biotech Pvt. Ltd | Developed by The Design Infotech</div>
+  <div class="footer-bar">© 2024 All Rights Reserved, Quad Biotech | Developed by The Design Infotech</div>
 </footer>
 
 <!-- MODAL -->
@@ -743,7 +654,7 @@
     <button class="mcl" onclick="closeModal()" aria-label="Close"><i class="fas fa-xmark"></i></button>
     <div class="mt">Get in Touch</div>
     <div class="ms">Our team will respond within 24 hours.</div>
-    <form class="mform" onsubmit="return handleEnquiry(event)" action="https://formsubmit.co/Capsoftmd1611@gmail.com" method="POST">
+    <form class="mform" onsubmit="return handleEnquiry(event)" action="https://formsubmit.co/quadbiotech@gmail.com" method="POST">
       <input type="text" name="Name" placeholder="Your Name*" required>
       <input type="email" name="Email" placeholder="Email Address*" required>
       <input type="tel" name="Phone" placeholder="Phone Number*" required>

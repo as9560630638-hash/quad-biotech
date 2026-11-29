@@ -146,6 +146,11 @@
       <div class="stat-chip sc-2">
         <i class="fas fa-microscope stat-chip__icon"></i> In-House Lab
       </div>
+      <!-- Draggable badge -->
+      <div class="drag-badge" id="dragBadge">
+        <div class="drag-badge__title"><i class="fas fa-shield-check" style="margin-right:6px"></i>GMP Certified</div>
+        <div class="drag-badge__label">Drag</div>
+      </div>
     </div>
   </div>
 
@@ -182,8 +187,52 @@
     <h2 class="h2 h--white rv d1" style="color:var(--text-on-light);max-width:600px">Core principles<br><span class="serif-em grad-text">shaping our excellence</span></h2>
     <div class="vals-grid" style="margin-top:48px">
 
-      <!-- Card 1 — Mint: Reliable Operations -->
+      <!-- Card 1 — Mint: Larger Production Capacity -->
       <div class="sl-wrap rv d1">
+        <div class="sl-card">
+          <div class="sl-circles">
+            <span class="sl-c sl-c1"></span>
+            <span class="sl-c sl-c2"></span>
+            <span class="sl-c sl-c3"></span>
+            <span class="sl-c sl-c4"></span>
+            <span class="sl-c sl-c5"><img src="assets/img/8.png" alt="Production"></span>
+          </div>
+          <div class="sl-glass"></div>
+          <div class="sl-content">
+            <span class="sl-title">Larger Production Capacity</span>
+            <span class="sl-desc">1 billion+ capsules annually with precision encapsulation lines.</span>
+          </div>
+          <div class="sl-bottom">
+            <span class="sl-num">01</span>
+            <button class="sl-cta" onclick="openModal()">Enquire →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 — Peach: In-House Micro Lab -->
+      <div class="sl-wrap rv d2">
+        <div class="sl-card sl-card--peach">
+          <div class="sl-circles">
+            <span class="sl-c sl-c1"></span>
+            <span class="sl-c sl-c2"></span>
+            <span class="sl-c sl-c3"></span>
+            <span class="sl-c sl-c4"></span>
+            <span class="sl-c sl-c5"><img src="assets/img/9.png" alt="Lab"></span>
+          </div>
+          <div class="sl-glass"></div>
+          <div class="sl-content">
+            <span class="sl-title">In-House Micro Lab</span>
+            <span class="sl-desc">Largest insulated lab delivering faster, accurate test results.</span>
+          </div>
+          <div class="sl-bottom">
+            <span class="sl-num">02</span>
+            <button class="sl-cta" onclick="openModal()">Enquire →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 — Mint: Reliable Operations -->
+      <div class="sl-wrap rv d3">
         <div class="sl-card">
           <div class="sl-circles">
             <span class="sl-c sl-c1"></span>
@@ -198,14 +247,14 @@
             <span class="sl-desc">Process equipment fulfilling function under specified conditions.</span>
           </div>
           <div class="sl-bottom">
-            <span class="sl-num">01</span>
+            <span class="sl-num">03</span>
             <button class="sl-cta" onclick="openModal()">Enquire →</button>
           </div>
         </div>
       </div>
 
-      <!-- Card 2 — Peach: Advanced Machineries -->
-      <div class="sl-wrap rv d2">
+      <!-- Card 4 — Peach: Advanced Machineries -->
+      <div class="sl-wrap rv d4">
         <div class="sl-card sl-card--peach">
           <div class="sl-circles">
             <span class="sl-c sl-c1"></span>
@@ -220,7 +269,7 @@
             <span class="sl-desc">IoT-based state-of-the-art systems for error-free production.</span>
           </div>
           <div class="sl-bottom">
-            <span class="sl-num">02</span>
+            <span class="sl-num">04</span>
             <button class="sl-cta" onclick="openModal()">Enquire →</button>
           </div>
         </div>
@@ -476,7 +525,8 @@
     <span class="tag tag--glass rv">Compliance &amp; Standards</span>
     <h2 class="h2 rv d1" style="color:var(--text-on-light)">Our Quality<br><span class="serif-em grad-text">Commitment</span></h2>
     <div class="qual-grid" style="margin-top:48px">
-      <div class="qcard rv d1"><span class="qi"><i class="fas fa-microscope"></i></span><div class="qt">Our Quality Approach</div><p class="qd">We formulate all our medicines as per set quality norms, following stringent manufacturing protocols.</p></div>
+      <div class="qcard rv d1"><span class="qi"><i class="fas fa-certificate"></i></span><div class="qt">ISO 9001:2008 Certified</div><p class="qd">Committed to high quality products. We have earned trust and respect in the pharmaceutical market.</p></div>
+      <div class="qcard rv d2"><span class="qi"><i class="fas fa-microscope"></i></span><div class="qt">Our Quality Approach</div><p class="qd">We formulate all our medicines as per set quality norms, following stringent manufacturing protocols.</p></div>
       <div class="qcard rv d3"><span class="qi"><i class="fas fa-users"></i></span><div class="qt">Dedicated Workforce</div><p class="qd">Diverse team creating a comprehensive, high-performance culture affecting our business outcomes.</p></div>
       <div class="qcard rv d1"><span class="qi"><i class="fas fa-handshake"></i></span><div class="qt">Ethics and Compliance</div><p class="qd">Policies designed to ensure legal, ethical, and responsible business conduct across our partnerships.</p></div>
       <div class="qcard rv d2"><span class="qi"><i class="fas fa-trophy"></i></span><div class="qt">Awards &amp; Achievements</div><p class="qd">Numerous distinguished awards for formulating medicines per industrial norms over the years.</p></div>
@@ -544,8 +594,8 @@
       </div>
       <div class="rev-cards">
         <div class="rcard rv d1">
-          <div class="rcard__hd"><div class="rav" style="background:#e07a4b">S</div><div><div class="rname">Sohrab Ali</div><div class="rstars">★★★★☆</div></div></div>
-          <p class="rtext">"Very poor service. Employee are non responsive. Zulesma pharma"</p>
+          <div class="rcard__hd"><div class="rav" style="background:#e07a4b">R</div><div><div class="rname">Rahul Mehta</div><div class="rstars">★★★★★</div></div></div>
+          <p class="rtext">"Reliable manufacturing partner. Consistent quality, on-time delivery, and transparent communication throughout every batch."</p>
         </div>
         <div class="rcard rv d2">
           <div class="rcard__hd"><div class="rav" style="background:#2196f3">A</div><div><div class="rname">Arjun Singh</div><div class="rstars">★★★★★</div></div></div>
@@ -582,6 +632,25 @@
 <!-- ============================================================
      §14 CERTIFICATIONS
      ============================================================ -->
+<section class="sec cert-sec" id="certifications">
+  <div class="blobs"><div class="blob blob--m" style="opacity:.14"></div></div>
+  <div class="wrap" style="position:relative;z-index:1">
+    <span class="tag tag--glass rv">Our Certifications</span>
+    <h2 class="h2 rv d1" style="color:var(--text-on-light);margin-bottom:40px">Globally Recognized<br><span class="serif-em grad-text">Quality Standards</span></h2>
+    <div class="certs-row">
+      <div class="cbadge rv d1"><img src="assets/img/i1.png" alt="ISO"></div>
+      <div class="cbadge rv d2"><img src="assets/img/i2.png" alt="WHO-GMP"></div>
+      <div class="cbadge rv d3"><img src="assets/img/i3.png" alt="GLP"></div>
+      <div class="cbadge rv d1"><img src="assets/img/i4.png" alt="FDA"></div>
+      <div class="cbadge rv d2"><img src="assets/img/i5.png" alt="HACCP"></div>
+      <div class="cbadge rv d3"><img src="assets/img/i6.png" alt="MSME"></div>
+      <div class="cbadge rv d1"><img src="assets/img/i7.png" alt="FSSAI"></div>
+      <div class="cbadge rv d2"><img src="assets/img/i8.png" alt="GMP"></div>
+      <div class="cbadge rv d3"><img src="assets/img/i9.png" alt="CGMP"></div>
+      <div class="cbadge rv d1"><img src="assets/img/i10.png" alt="Make in India"></div>
+    </div>
+  </div>
+</section>
 
 <!-- ============================================================
      §15 FOOTER (bitter-eagle-34 Quick Reach in col 4)

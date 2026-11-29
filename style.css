@@ -1053,24 +1053,6 @@ button{font-family:var(--b);cursor:pointer;border:none;background:none}
 .pgb:hover,.pgb.on{background:var(--mint-dark);border-color:var(--mint-mid);color:#fff}
 
 
-/* ============================================================
-   SPRING CURSOR — exact dot + physics ring
-   ============================================================ */
-.custom-cursor,.custom-cursor *{cursor:none !important}
-.cs-dot{
-  position:fixed;top:0;left:0;z-index:9999;pointer-events:none;
-  width:7px;height:7px;border-radius:50%;
-  background:var(--peach-dark);
-  box-shadow:0 0 12px rgba(224,122,75,.6);
-}
-.cs-ring{
-  position:fixed;top:0;left:0;z-index:9998;pointer-events:none;
-  width:36px;height:36px;border-radius:50%;
-  border:2px solid var(--mint);
-  transition:width .22s,height .22s,border-color .22s,opacity .22s,background .22s;
-}
-.cs-ring--hover{width:54px;height:54px;border-color:var(--peach);opacity:.85;background:rgba(224,122,75,.08)}
-.cs-ring--click{width:28px !important;height:28px !important;background:rgba(42,122,104,.2)}
 
 /* ============================================================
    REPELLING MOUSE ORBS — spring away from cursor, return home

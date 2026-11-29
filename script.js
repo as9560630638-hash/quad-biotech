@@ -80,37 +80,6 @@
   })();
 })();
 
-/* ── Spring cursor (dot + ring with physics) ─────────────── */
-(function initSpringCursor() {
-  if (window.matchMedia('(pointer: coarse)').matches) return;
-
-  const dot  = Object.assign(document.createElement('div'), { className: 'cs-dot'  });
-  const ring = Object.assign(document.createElement('div'), { className: 'cs-ring' });
-  document.body.append(dot, ring);
-  document.body.classList.add('custom-cursor');
-
-  let mx = -400, my = -400;
-  let rx = -400, ry = -400;
-  let vx = 0,   vy = 0;
-  const STIFF = 0.14, DAMP = 0.72;
-
-  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
-  document.addEventListener('mousedown', () => ring.classList.add('cs-ring--click'));
-  document.addEventListener('mouseup',   () => ring.classList.remove('cs-ring--click'));
-  document.addEventListener('mouseover', e => {
-    const hit = e.target.closest('a, button, .sl-card, .stat, .qcard, .rcard, .c3d, .mt-wrap, .vcard-wrap, .pcard, input, textarea, select');
-    ring.classList.toggle('cs-ring--hover', Boolean(hit));
-  });
-
-  (function tick() {
-    vx += (mx - rx) * STIFF; vy += (my - ry) * STIFF;
-    vx *= DAMP; vy *= DAMP;
-    rx += vx; ry += vy;
-    dot.style.transform  = `translate(${mx}px,${my}px) translate(-50%,-50%)`;
-    ring.style.transform = `translate(${rx}px,${ry}px) translate(-50%,-50%)`;
-    requestAnimationFrame(tick);
-  })();
-})();
 
 
 /* ── Mouse-repelling orbs ────────────────────────────────── */

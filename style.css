@@ -568,8 +568,8 @@ button{font-family:var(--b);cursor:pointer;border:none;background:none}
   padding:24px 20px;display:flex;flex-direction:column;justify-content:flex-end;
 }
 .c3d-par:hover .c3d{
-  transform:rotate3d(.8,1,0,20deg);
-  box-shadow:rgba(42,122,104,.35) 20px 36px 28px -18px,rgba(14,30,26,.22) 0 20px 40px 0;
+  transform:rotate3d(.8,1,0,6deg);
+  box-shadow:rgba(42,122,104,.35) 12px 24px 24px -14px,rgba(14,30,26,.2) 0 16px 32px 0;
   border-color:var(--peach);
 }
 /* Shimmer pass on hover */
@@ -1090,7 +1090,7 @@ button{font-family:var(--b);cursor:pointer;border:none;background:none}
   border-radius:28px;border-top-right-radius:100%;
   background:linear-gradient(0deg,rgba(255,255,255,.14) 0%,rgba(255,255,255,.28) 100%);
   backdrop-filter:blur(5px);
-  transform:translate3d(0,0,25px);
+  transform:translate3d(0,0,10px);
   border-left:1px solid rgba(255,255,255,.4);border-bottom:1px solid rgba(255,255,255,.4);
   pointer-events:none;transition:all .5s var(--spring);
 }
@@ -1103,27 +1103,27 @@ button{font-family:var(--b);cursor:pointer;border:none;background:none}
   backdrop-filter:blur(5px);background:rgba(255,255,255,.18);
   transition:all .5s var(--spring);
 }
-.sl-c1{width:170px;transform:translate3d(0,0,20px);top:8px;right:8px}
-.sl-c2{width:140px;transform:translate3d(0,0,40px);top:10px;right:10px;transition-delay:.4s;backdrop-filter:blur(1px)}
-.sl-c3{width:110px;transform:translate3d(0,0,60px);top:17px;right:17px;transition-delay:.8s}
-.sl-c4{width: 80px;transform:translate3d(0,0,80px);top:23px;right:23px;transition-delay:1.2s}
+.sl-c1{width:170px;transform:translate3d(0,0,8px);top:8px;right:8px}
+.sl-c2{width:140px;transform:translate3d(0,0,14px);top:10px;right:10px;transition-delay:.25s;backdrop-filter:blur(1px)}
+.sl-c3{width:110px;transform:translate3d(0,0,20px);top:17px;right:17px;transition-delay:.45s}
+.sl-c4{width: 80px;transform:translate3d(0,0,26px);top:23px;right:23px;transition-delay:.65s}
 .sl-c5{
-  width: 50px;transform:translate3d(0,0,100px);top:30px;right:30px;
-  display:grid;place-content:center;transition-delay:1.6s;
+  width: 50px;transform:translate3d(0,0,32px);top:30px;right:30px;
+  display:grid;place-content:center;transition-delay:.85s;
   background:rgba(255,255,255,.28);
 }
 .sl-c5 img{width:24px;height:24px;object-fit:contain;filter:brightness(0) invert(1) opacity(.95)}
 
-/* Hover: circles pop further in Z */
-.sl-wrap:hover .sl-card .sl-c2{transform:translate3d(0,0,60px)}
-.sl-wrap:hover .sl-card .sl-c3{transform:translate3d(0,0,80px)}
-.sl-wrap:hover .sl-card .sl-c4{transform:translate3d(0,0,100px)}
-.sl-wrap:hover .sl-card .sl-c5{transform:translate3d(0,0,120px)}
+/* Hover: circles pop gently in Z */
+.sl-wrap:hover .sl-card .sl-c2{transform:translate3d(0,0,20px)}
+.sl-wrap:hover .sl-card .sl-c3{transform:translate3d(0,0,26px)}
+.sl-wrap:hover .sl-card .sl-c4{transform:translate3d(0,0,32px)}
+.sl-wrap:hover .sl-card .sl-c5{transform:translate3d(0,0,38px)}
 
 /* Content */
 .sl-content{
   padding:100px 60px 0 24px;
-  transform:translate3d(0,0,26px);
+  transform:translate3d(0,0,12px);
   position:relative;z-index:2;
 }
 .sl-title{
@@ -1139,7 +1139,7 @@ button{font-family:var(--b);cursor:pointer;border:none;background:none}
 .sl-bottom{
   position:absolute;bottom:16px;left:16px;right:16px;
   display:flex;align-items:center;justify-content:space-between;
-  transform:translate3d(0,0,26px);
+  transform:translate3d(0,0,12px);
   transition:transform .5s var(--spring);z-index:2;
 }
 .sl-num{font-family:var(--h);font-size:2rem;font-weight:800;color:rgba(255,255,255,.32);letter-spacing:-.04em}
@@ -1151,7 +1151,7 @@ button{font-family:var(--b);cursor:pointer;border:none;background:none}
 }
 .sl-cta:hover{background:rgba(255,255,255,.38);transform:scale(1.06)}
 .sl-cta:active{transform:scale(0.96) translateY(1px)}
-.sl-wrap:hover .sl-card .sl-bottom{transform:translate3d(0,0,50px)}
+.sl-wrap:hover .sl-card .sl-bottom{transform:translate3d(0,0,20px)}
 
 /* ============================================================
    JS TILT TARGETS — transition eased so motion is smooth

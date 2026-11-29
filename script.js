@@ -272,7 +272,7 @@
 
 /* ── 3D smooth-tilt for all card types ───────────────────── */
 (function initTilt() {
-  /* sl-wrap → tilt the inner sl-card */
+  /* sl-wrap → subtle tilt on the inner sl-card */
   document.querySelectorAll('.sl-wrap').forEach(wrap => {
     const card = wrap.querySelector('.sl-card');
     if (!card) return;
@@ -281,7 +281,7 @@
       const x = (e.clientX - r.left - r.width  / 2) / (r.width  / 2);
       const y = (e.clientY - r.top  - r.height / 2) / (r.height / 2);
       card.style.transform =
-        `perspective(1000px) rotateY(${(x * 20).toFixed(2)}deg) rotateX(${(-y * 20).toFixed(2)}deg) translateZ(8px)`;
+        `perspective(1200px) rotateY(${(x * 3.5).toFixed(2)}deg) rotateX(${(-y * 3.5).toFixed(2)}deg) translateZ(2px)`;
     });
     wrap.addEventListener('mouseleave', () => { card.style.transform = ''; });
   });
@@ -293,7 +293,7 @@
       const x = (e.clientX - r.left - r.width  / 2) / (r.width  / 2);
       const y = (e.clientY - r.top  - r.height / 2) / (r.height / 2);
       card.style.transform =
-        `perspective(800px) rotateY(${(x * 14).toFixed(2)}deg) rotateX(${(-y * 14).toFixed(2)}deg) translateY(-6px)`;
+        `perspective(1000px) rotateY(${(x * 4).toFixed(2)}deg) rotateX(${(-y * 4).toFixed(2)}deg) translateY(-4px)`;
     });
     card.addEventListener('mouseleave', () => { card.style.transform = ''; });
   });
@@ -305,7 +305,7 @@
       const x = (e.clientX - r.left - r.width  / 2) / (r.width  / 2);
       const y = (e.clientY - r.top  - r.height / 2) / (r.height / 2);
       card.style.transform =
-        `perspective(700px) rotateY(${(x * 12).toFixed(2)}deg) rotateX(${(-y * 12).toFixed(2)}deg) translateY(-4px)`;
+        `perspective(1000px) rotateY(${(x * 3.5).toFixed(2)}deg) rotateX(${(-y * 3.5).toFixed(2)}deg) translateY(-3px)`;
     });
     card.addEventListener('mouseleave', () => { card.style.transform = ''; });
   });
@@ -385,7 +385,7 @@ function handleFooterForm(e) {
       const x = (e.clientX - r.left - r.width  / 2) / (r.width  / 2);
       const y = (e.clientY - r.top  - r.height / 2) / (r.height / 2);
       card.style.transform =
-        `perspective(900px) rotateY(${(x * 16).toFixed(1)}deg) rotateX(${(-y * 16).toFixed(1)}deg) translateZ(14px)`;
+        `perspective(1100px) rotateY(${(x * 4.5).toFixed(1)}deg) rotateX(${(-y * 4.5).toFixed(1)}deg) translateZ(6px)`;
     });
     card.addEventListener('mouseleave', () => { card.style.transform = ''; });
   });

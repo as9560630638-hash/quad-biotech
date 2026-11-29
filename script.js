@@ -128,11 +128,20 @@
   })();
 })();
 
-/* ── Navbar hamburger ────────────────────────────────────── */
+/* ── Navbar hamburger & click-only dropdown triggers ─────── */
 (function initNav() {
   const ham  = document.getElementById('ham');
   const menu = document.getElementById('navMenu');
   if (!ham || !menu) return;
+
+  function closeAllDropdowns(exceptNi) {
+    menu.querySelectorAll('.ni.open').forEach(item => {
+      if (item === exceptNi) return;
+      item.classList.remove('open');
+      const trig = item.querySelector('.nl');
+      if (trig) trig.setAttribute('aria-expanded', 'false');
+    });
+  }
 
   ham.addEventListener('click', () => {
     menu.classList.toggle('open');
@@ -140,15 +149,39 @@
   });
 
   menu.querySelectorAll('.ni').forEach(ni => {
-    const link = ni.querySelector('.nl');
-    if (!link || !ni.querySelector('.dd')) return;
-    link.addEventListener('click', e => {
-      if (window.innerWidth <= 900) { e.preventDefault(); ni.classList.toggle('open'); }
+    const trigger = ni.querySelector('.nl');
+    const dd = ni.querySelector('.dd');
+    if (!trigger || !dd) return;
+
+    trigger.addEventListener('click', e => {
+      e.preventDefault();
+      e.stopPropagation();
+      const willOpen = !ni.classList.contains('open');
+      closeAllDropdowns(ni);
+      ni.classList.toggle('open', willOpen);
+      trigger.setAttribute('aria-expanded', String(willOpen));
+      if (!willOpen && typeof trigger.blur === 'function') trigger.blur();
+    });
+
+    dd.querySelectorAll('a').forEach(subLink => {
+      subLink.addEventListener('click', () => {
+        closeAllDropdowns(null);
+        menu.classList.remove('open');
+        ham.setAttribute('aria-expanded', 'false');
+      });
     });
   });
 
   document.addEventListener('click', e => {
-    if (!ham.contains(e.target) && !menu.contains(e.target)) menu.classList.remove('open');
+    if (!menu.contains(e.target)) closeAllDropdowns(null);
+    if (!ham.contains(e.target) && !menu.contains(e.target)) {
+      menu.classList.remove('open');
+      ham.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeAllDropdowns(null);
   });
 })();
 
@@ -333,23 +366,118 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
 
+const CONTACT_EMAIL = 'quadbiotech@gmail.com';
+const CONTACT_WA_NUMBER = '919896265464';
+const CONTACT_PHONE_DISPLAY = '+91-9896265464';
+
+function getAjaxFormEndpoint(actionUrl) {
+  if (!actionUrl) return 'https://formsubmit.co/ajax/' + CONTACT_EMAIL;
+  if (actionUrl.includes('formsubmit.co/ajax/')) return actionUrl;
+  return actionUrl.replace('https://formsubmit.co/', 'https://formsubmit.co/ajax/');
+}
+
+function collectEnquiryDetails(formData) {
+  const lines = [];
+  for (const [key, val] of formData.entries()) {
+    const cleaned = String(val || '').trim();
+    if (!cleaned || key.startsWith('_')) continue;
+    lines.push(`${key}: ${cleaned}`);
+  }
+  return lines;
+}
+
+function renderFormFeedback(form, { ok, title, subtitle, waUrl, mailUrl }) {
+  let box = form.querySelector('.form-feedback');
+  if (!box) {
+    box = document.createElement('div');
+    form.appendChild(box);
+  }
+  box.className = 'form-feedback' + (ok ? '' : ' form-feedback--warn');
+  box.textContent = '';
+
+  const t = document.createElement('div');
+  t.className = 'ff-title';
+  t.textContent = title;
+  box.appendChild(t);
+
+  const s = document.createElement('div');
+  s.className = 'ff-sub';
+  s.textContent = subtitle;
+  box.appendChild(s);
+
+  const actions = document.createElement('div');
+  actions.className = 'ff-actions';
+
+  const waBtn = document.createElement('a');
+  waBtn.className = 'ff-btn ff-btn--wa';
+  waBtn.href = waUrl;
+  waBtn.target = '_blank';
+  waBtn.rel = 'noopener noreferrer';
+  waBtn.textContent = `Send on WhatsApp (${CONTACT_PHONE_DISPLAY})`;
+  actions.appendChild(waBtn);
+
+  if (!ok) {
+    const mailBtn = document.createElement('a');
+    mailBtn.className = 'ff-btn ff-btn--mail';
+    mailBtn.href = mailUrl;
+    mailBtn.textContent = `Open Email App (${CONTACT_EMAIL})`;
+    actions.appendChild(mailBtn);
+  }
+
+  box.appendChild(actions);
+}
+
 async function submitForm(form, successMsg) {
   const btn = form.querySelector('button[type="submit"]');
   const originalText = btn ? btn.textContent : '';
   if (btn) { btn.textContent = 'Sending…'; btn.disabled = true; }
 
+  const formData = new FormData(form);
+  const details = collectEnquiryDetails(formData);
+  const subject = String(formData.get('_subject') || 'New Enquiry — Quad Biotech website');
+  const bodyText = `*${subject}*\n\n` + details.join('\n');
+  const waUrl = `https://wa.me/${CONTACT_WA_NUMBER}?text=${encodeURIComponent(bodyText)}`;
+  const mailUrl = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(details.join('\n'))}`;
+  const endpoint = getAjaxFormEndpoint(form.getAttribute('action'));
+
   try {
-    const res = await fetch(form.action, {
+    const res = await fetch(endpoint, {
       method: 'POST',
       headers: { 'Accept': 'application/json' },
-      body: new FormData(form),
+      body: formData,
     });
-    if (!res.ok) throw new Error('Submit failed: ' + res.status);
+    const data = await res.json().catch(() => ({}));
+    const accepted = res.ok && data.success !== 'false' && data.success !== false;
+
+    if (!accepted) {
+      const msg = (data && data.message) ? String(data.message) : `Status ${res.status}`;
+      renderFormFeedback(form, {
+        ok: false,
+        title: `Email relay needs attention (${CONTACT_EMAIL})`,
+        subtitle: `${msg}. Use WhatsApp or Email below to send your filled enquiry right now, or call ${CONTACT_PHONE_DISPLAY}.`,
+        waUrl,
+        mailUrl,
+      });
+      return;
+    }
+
     form.reset();
-    alert(successMsg);
+    renderFormFeedback(form, {
+      ok: true,
+      title: successMsg,
+      subtitle: `Forwarded to ${CONTACT_EMAIL}. Want an instant reply? Forward the exact same details to our WhatsApp (${CONTACT_PHONE_DISPLAY}):`,
+      waUrl,
+      mailUrl,
+    });
   } catch (err) {
-    alert('Could not send right now. Please call us directly: +91-9896265464');
     console.error(err);
+    renderFormFeedback(form, {
+      ok: false,
+      title: 'Could not reach email service right now',
+      subtitle: `Forward your enquiry directly via WhatsApp (${CONTACT_PHONE_DISPLAY}) or your email app (${CONTACT_EMAIL}):`,
+      waUrl,
+      mailUrl,
+    });
   } finally {
     if (btn) { btn.textContent = originalText; btn.disabled = false; }
   }
@@ -357,14 +485,13 @@ async function submitForm(form, successMsg) {
 
 function handleEnquiry(e) {
   e.preventDefault();
-  closeModal();
-  submitForm(e.target, 'Thank you! Our team will get back to you within 24 hours.');
+  submitForm(e.target, 'Thank you! Enquiry sent to quadbiotech@gmail.com.');
   return false;
 }
 
 function handleFooterForm(e) {
   e.preventDefault();
-  submitForm(e.target, 'Message sent. We will contact you shortly.');
+  submitForm(e.target, 'Message sent to quadbiotech@gmail.com.');
   return false;
 }
 
@@ -462,6 +589,7 @@ function handleFooterForm(e) {
 document.querySelectorAll('a[href^="#"]').forEach(a => {
   a.addEventListener('click', e => {
     const id = a.getAttribute('href').slice(1);
+    if (!id) return;
     const el = document.getElementById(id);
     if (el) { e.preventDefault(); el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
   });

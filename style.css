@@ -260,10 +260,11 @@ button{font-family:var(--b);cursor:pointer;border:none;background:none}
   border-radius:var(--r-sm);letter-spacing:-0.01em;
   transition:color var(--t-fast),background var(--t-fast);
 }
-.nl:hover,.nl.act{color:var(--mint-dark);background:rgba(14,30,26,.06)}
+.nl:hover,.nl.act,.ni.open .nl{color:var(--mint-dark);background:rgba(14,30,26,.06)}
 .nl.act{color:var(--mint-dark)}
+.nl-dd{background:transparent;border:none;cursor:pointer;appearance:none}
 .caret{font-size:.58rem;opacity:.5;transition:transform var(--t-fast) var(--spring)}
-.ni:hover .caret{transform:rotate(180deg)}
+.ni:hover .caret,.ni.open .caret{transform:rotate(180deg)}
 
 .dd{
   position:absolute;top:calc(100% + 10px);left:50%;
@@ -274,7 +275,7 @@ button{font-family:var(--b);cursor:pointer;border:none;background:none}
   min-width:195px;opacity:0;visibility:hidden;
   transition:all .2s var(--spring);z-index:100;overflow:hidden;
 }
-.ni:hover .dd,.ni:focus-within .dd{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
+.ni:hover .dd,.ni.open .dd{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
 .dd a{
   display:block;padding:11px 20px;font-family:var(--h);font-size:.82rem;
   font-weight:600;color:rgba(14,30,26,.7);
@@ -306,8 +307,11 @@ button{font-family:var(--b);cursor:pointer;border:none;background:none}
   }
   .nav-menu.open{display:flex}
   .nav__in{position:relative}
-  .dd{position:static;transform:none;box-shadow:none;border:none;background:rgba(14,30,26,.04);border-radius:var(--r-sm);opacity:1;visibility:visible;display:none}
-  .ni.open .dd{display:block}
+  .nav-menu .ni{display:flex;flex-direction:column;align-items:center;width:100%}
+  .dd{position:static;transform:none;box-shadow:none;border:none;background:rgba(14,30,26,.04);border-radius:var(--r-sm);opacity:1;visibility:visible;display:none;width:100%;max-width:260px;text-align:center}
+  .dd a{border-left:none}
+  .ni:hover .dd{display:none;transform:none}
+  .ni.open .dd{display:block;transform:none}
 }
 
 /* ============================================================
@@ -1267,3 +1271,27 @@ button{font-family:var(--b);cursor:pointer;border:none;background:none}
   .bio-grid{grid-template-columns:1fr}
   .hero__right{display:none}
 }
+
+/* ============================================================
+   FORM INLINE FEEDBACK & WHATSAPP FORWARDING
+   ============================================================ */
+.form-feedback{
+  margin-top:12px;padding:12px 14px;border-radius:var(--r-sm);
+  font-size:.82rem;line-height:1.45;border:1px solid rgba(19,81,64,.25);
+  background:rgba(28,125,99,.08);color:var(--text-on-light);
+}
+.form-feedback--warn{
+  border-color:rgba(196,90,44,.38);background:rgba(224,122,75,.1);
+}
+.ff-title{font-weight:700;margin-bottom:4px;color:var(--mint-dark)}
+.form-feedback--warn .ff-title{color:var(--peach-dark)}
+.ff-sub{font-size:.77rem;color:var(--text-muted-light);margin-bottom:10px}
+.ff-actions{display:flex;flex-wrap:wrap;gap:8px}
+.ff-btn{
+  display:inline-flex;align-items:center;gap:6px;padding:8px 13px;
+  border-radius:var(--r-pill);font-family:var(--h);font-size:.76rem;font-weight:700;
+  text-decoration:none;transition:transform var(--t-fast),filter var(--t-fast);
+}
+.ff-btn:hover{transform:translateY(-1px);filter:brightness(1.06)}
+.ff-btn--wa{background:#128c5c;color:#fff}
+.ff-btn--mail{background:rgba(14,30,26,.08);color:var(--text-on-light);border:1px solid rgba(14,30,26,.15)}

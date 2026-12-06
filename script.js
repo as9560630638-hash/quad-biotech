@@ -369,11 +369,40 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal()
 const CONTACT_EMAIL = 'quadbiotech@gmail.com';
 const CONTACT_WA_NUMBER = '919896265464';
 const CONTACT_PHONE_DISPLAY = '+91-9896265464';
+const REQUEST_TIMEOUT_MS = 8500;
 
 function getAjaxFormEndpoint(actionUrl) {
   if (!actionUrl) return 'https://formsubmit.co/ajax/' + CONTACT_EMAIL;
   if (actionUrl.includes('formsubmit.co/ajax/')) return actionUrl;
   return actionUrl.replace('https://formsubmit.co/', 'https://formsubmit.co/ajax/');
+}
+
+async function fetchWithTimeout(url, options, timeoutMs = REQUEST_TIMEOUT_MS) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await fetch(url, { ...options, signal: controller.signal });
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function tryJsonSubmit(url, formData, timeoutMs) {
+  const res = await fetchWithTimeout(url, {
+    method: 'POST',
+    headers: { 'Accept': 'application/json' },
+    body: formData,
+  }, timeoutMs);
+  const ct = (res.headers.get('content-type') || '').toLowerCase();
+  if (!ct.includes('application/json')) {
+    throw new Error(`Unexpected response (${res.status})`);
+  }
+  const data = await res.json();
+  const accepted = res.ok && data && data.success !== 'false' && data.success !== false;
+  if (!accepted) {
+    throw new Error((data && data.message) ? String(data.message) : `Status ${res.status}`);
+  }
+  return data;
 }
 
 function collectEnquiryDetails(formData) {
@@ -439,26 +468,24 @@ async function submitForm(form, successMsg) {
   const waUrl = `https://wa.me/${CONTACT_WA_NUMBER}?text=${encodeURIComponent(bodyText)}`;
   const mailUrl = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(details.join('\n'))}`;
   const endpoint = getAjaxFormEndpoint(form.getAttribute('action'));
+  let lastError = null;
 
   try {
-    const res = await fetch(endpoint, {
-      method: 'POST',
-      headers: { 'Accept': 'application/json' },
-      body: formData,
-    });
-    const data = await res.json().catch(() => ({}));
-    const accepted = res.ok && data.success !== 'false' && data.success !== false;
+    let delivered = false;
 
-    if (!accepted) {
-      const msg = (data && data.message) ? String(data.message) : `Status ${res.status}`;
-      renderFormFeedback(form, {
-        ok: false,
-        title: `Email relay needs attention (${CONTACT_EMAIL})`,
-        subtitle: `${msg}. Use WhatsApp or Email below to send your filled enquiry right now, or call ${CONTACT_PHONE_DISPLAY}.`,
-        waUrl,
-        mailUrl,
-      });
-      return;
+    // 1. Primary: same-origin cPanel PHP mailer when running on HTTP(S) PHP hosting
+    if (window.location.protocol.startsWith('http')) {
+      try {
+        await tryJsonSubmit('send-enquiry.php', new FormData(form), 7000);
+        delivered = true;
+      } catch (phpErr) {
+        lastError = phpErr;
+      }
+    }
+
+    // 2. Fallback: FormSubmit AJAX with strict timeout so UI never freezes
+    if (!delivered) {
+      await tryJsonSubmit(endpoint, new FormData(form), REQUEST_TIMEOUT_MS);
     }
 
     form.reset();
@@ -470,11 +497,14 @@ async function submitForm(form, successMsg) {
       mailUrl,
     });
   } catch (err) {
-    console.error(err);
+    console.error(err || lastError);
+    const reason = (err && err.name === 'AbortError')
+      ? 'Email relay timed out'
+      : (err && err.message ? err.message : 'Email relay unavailable');
     renderFormFeedback(form, {
       ok: false,
-      title: 'Could not reach email service right now',
-      subtitle: `Forward your enquiry directly via WhatsApp (${CONTACT_PHONE_DISPLAY}) or your email app (${CONTACT_EMAIL}):`,
+      title: `Could not complete email relay (${CONTACT_EMAIL})`,
+      subtitle: `${reason}. Send your filled enquiry instantly via WhatsApp (${CONTACT_PHONE_DISPLAY}) or your Email app below:`,
       waUrl,
       mailUrl,
     });

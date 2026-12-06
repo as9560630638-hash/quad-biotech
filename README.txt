@@ -50,9 +50,12 @@ SECURITY IN PLACE
 
 WORKING FEATURES
 - Enquiry + Contact forms:
-  · Emails to quadbiotech@gmail.com via FormSubmit AJAX endpoint
-  · WhatsApp fallback button pre-fills a message to +91-9896265464
-    so the enquiry still reaches the team if email delivery fails
+  · Primary (cPanel / PHP hosts): sends directly via same-origin send-enquiry.php
+    from noreply@quadbiotech.com to quadbiotech@gmail.com (passes domain SPF)
+  · Fallback (static hosts without PHP): falls back to FormSubmit AJAX with an
+    8.5s timeout so submissions never freeze if FormSubmit is down
+  · WhatsApp + Email App fallback buttons pre-filled with the visitor's details
+    directed to +91-9896265464 / quadbiotech@gmail.com
 - Phone / WhatsApp / Email quick-dial buttons in sidebar + footer
 - Brochure PDF download (65-page QUAD_BIOTECH_APPROVAL.pdf)
 - Searchable + paginated ingredients table

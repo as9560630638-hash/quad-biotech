@@ -228,7 +228,7 @@
   const sel = [
     '.h1','.h2','.h3',
     '.tag','.lead','.about-lead','.vid-head','.vid-sub',
-    '.sl-wrap','.qcard','.c3d-par','.stat','.pcard','.cbadge',
+    '.sl-wrap','.qcard','.c3d-par','.stat','.cbadge',
     '.rcard','.rev-sum',
     '.sgb','.t-pill','.ptg','.cf-img','.adv-item',
     '.stat-chip','.drag-badge',
@@ -244,7 +244,7 @@
   });
 
   /* Images scale-in */
-  document.querySelectorAll('.sg-2col img, .port-banner img, .orbit-frame img, .pcard img, .cf-img')
+  document.querySelectorAll('.sg-2col img, .port-banner img, .orbit-frame img, .cf-img')
     .forEach(img => { if (!img.classList.contains('img-rv')) img.classList.add('img-rv'); });
 
   /* Stagger children within grids */
@@ -533,7 +533,12 @@ function handleFooterForm(e) {
 
   /* Duplicate original set so translateX(-50%) loops seamlessly */
   const originals = Array.from(track.children);
-  originals.forEach(el => track.appendChild(el.cloneNode(true)));
+  originals.forEach(el => {
+    const clone = el.cloneNode(true);
+    clone.setAttribute('aria-hidden', 'true');
+    clone.classList.remove('rv', 'img-rv', 'in');
+    track.appendChild(clone);
+  });
 
   /* Apply smooth JS 3D tilt to every pcard (originals + clones) */
   track.querySelectorAll('.pcard').forEach(card => {
